@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sar-imaging"
+version = "1.0.0"
+description = "Stripmap SAR from scratch: range compression, range-Doppler algorithm with RCMC, and backprojection, checked against theory"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Veda Prakash Mohanarangan"}]
+requires-python = ">=3.10"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/VedaMahi321/sar-imaging"
+
+[tool.setuptools.packages.find]
+include = ["sarfs*"]
