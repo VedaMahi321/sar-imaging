@@ -24,7 +24,7 @@ ok = ok & report('range resolution', abs(w/(0.886*c/(2*B)) - 1) < 0.02);
 % migration seen in the data against sqrt(R0^2 + (Ls/2)^2) - R0
 [~, k] = max(abs(Src), [], 2); r = c*tau/2; on = any(abs(Src) > 0, 2);
 Ls = 2*R0*tan(theta/2);
-ok = ok & report('range migration', abs(range(r(k(on))) - (hypot(R0, Ls/2) - R0)) < c/(2*fs));
+ok = ok & report('range migration', abs(max(r(k(on))) - min(r(k(on))) - (hypot(R0, Ls/2) - R0)) < c/(2*fs));
 
 % backprojection onto a fine grid
 up = 16; F = fft(Src, [], 2); Fp = zeros(Na, Nr*up);
